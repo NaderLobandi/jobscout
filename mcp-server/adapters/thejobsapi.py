@@ -85,7 +85,8 @@ class TheJobsAPIAdapter(JobSourceAdapter):
         if not title or not company or not url.startswith(("https://", "http://")):
             return None
         salary = row.get("salary") or {}
-        if salary.get("period") != "YEAR" or salary.get("currency") != "USD":
+        factor = 52 if salary.get("period") == "WEEK" else 1
+        if salary.get("currency") != "USD" or salary.get("period") not in ("YEAR", "WEEK"):
             salary = {}
         posted = row.get("posted_at")
         types = row.get("employment_types") or []
@@ -100,7 +101,9 @@ class TheJobsAPIAdapter(JobSourceAdapter):
             employment_type=guess_employment_type(" ".join(types).replace("_", " ") or title),
             location="; ".join(locations),
             remote=arrangement,
-            salary_min=salary.get("min"), salary_max=salary.get("max"),
+            # The orchestrator compares these fields to an annual USD floor.
+            salary_min=round(salary["min"] * factor) if salary.get("min") else None,
+            salary_max=round(salary["max"] * factor) if salary.get("max") else None,
             description=strip_html(row.get("description_text"))[:4000],
             posted_at=datetime.fromisoformat(posted.replace("Z", "+00:00")).replace(
                 tzinfo=None) if posted else None,

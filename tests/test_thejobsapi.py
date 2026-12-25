@@ -80,3 +80,11 @@ def test_account_maps_annual_pay_and_remote_jobs(monkeypatch):
     assert job.url == "https://example.org/apply" and job.remote == "remote"
     assert (job.salary_min, job.salary_max) == (90000, 120000)
     assert job.posted_at.isoformat() == "2026-12-01T00:00:00"
+
+
+def test_weekly_ceiling_is_annualized_without_inventing_a_floor():
+    job = thejobsapi.TheJobsAPIAdapter()._normalize({
+        "title": "Engineer", "organization": "Acme", "url": "https://example.org/apply",
+        "salary": {"min": 0, "max": 1500, "period": "WEEK", "currency": "USD"},
+    })
+    assert (job.salary_min, job.salary_max) == (None, 78000)

@@ -420,7 +420,8 @@ your account** (`sources.thejobsapi_mode: account`) and set
 `THEJOBSAPI_KEY` in `.env`. A [free 14-day trial](https://thejobsapi.com/sign-up)
 is available. Each account search round uses one request and counts returned
 jobs toward your plan. Both modes rotate through titles and use the first
-location, such as Denver or Remote US.
+location, such as Denver or Remote US. For the annual USD salary filter,
+weekly pay is multiplied by 52. A maximum alone never sets a minimum.
 
 **Indeed and Glassdoor have no direct adapters — but their postings are
 still covered.** Both sites sit behind active anti-bot walls (HTTP 403 +
