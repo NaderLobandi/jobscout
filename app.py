@@ -46,7 +46,7 @@ load_dotenv(REPO_ROOT / ".env")
 st.set_page_config(page_title="JobScout", page_icon="🔭", layout="wide")
 
 ALL_SOURCES = ["remoteok", "themuse", "remotive", "arbeitnow", "greenhouse",
-               "lever", "ashby", "linkedin", "jsearch", "adzuna", "usajobs"]
+               "lever", "ashby", "linkedin", "jsearch", "adzuna", "usajobs", "thejobsapi"]
 REMOTE_PREFS = ["remote_or_hybrid", "remote_only", "hybrid", "onsite", "any"]
 EMPLOYMENT_TYPES = ["full-time", "part-time", "internship", "contract"]
 SENIORITY = ["junior", "mid", "senior", "staff"]
@@ -386,6 +386,13 @@ def page_profile() -> None:
             help="JSearch (Google for Jobs — includes Indeed/Glassdoor "
                  "postings), Adzuna, and USAJOBS also need free API keys "
                  "in .env")
+        jobs_api_mode = st.selectbox(
+            "The Jobs API (only when enabled above)", ["demo", "account"],
+            index=1 if sources.get("thejobsapi_mode") == "account" else 0,
+            format_func={"demo": "Try with free sample jobs",
+                         "account": "Connect your account"}.get,
+            help="The daily US sample needs no key. Account searches use "
+                 "THEJOBSAPI_KEY from .env and count toward your plan.")
         gh_companies = st.text_input(
             "Greenhouse companies to watch (board tokens, comma-separated)",
             ", ".join(sources.get("greenhouse_companies", ["anthropic"])))
@@ -446,6 +453,7 @@ def page_profile() -> None:
             "draft_threshold": int(draft_threshold),
             "sources": {
                 "enabled": enabled,
+                "thejobsapi_mode": jobs_api_mode,
                 "greenhouse_companies": _csv(gh_companies),
                 "lever_companies": _csv(lever_companies),
                 "ashby_companies": _csv(ashby_companies),

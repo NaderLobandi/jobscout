@@ -38,6 +38,7 @@ from adapters.ashby import AshbyAdapter  # noqa: E402
 from adapters.linkedin import LinkedInAdapter  # noqa: E402
 from adapters.jsearch import JSearchAdapter  # noqa: E402
 from adapters.adzuna import AdzunaAdapter  # noqa: E402
+from adapters.thejobsapi import TheJobsAPIAdapter  # noqa: E402
 from adapters.usajobs import USAJobsAdapter  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -74,6 +75,7 @@ def _load_source_config() -> dict:
             sources = cfg.get("sources", {})
             prefs = cfg.get("preferences", {})
             return {
+                "thejobsapi_mode": sources.get("thejobsapi_mode", "demo"),
                 "enabled": sources.get("enabled", []),
                 "greenhouse_companies": sources.get("greenhouse_companies", []),
                 "lever_companies": sources.get("lever_companies", []),
@@ -103,6 +105,7 @@ def _build_registry(cfg: dict) -> dict[str, JobSourceAdapter]:
         "jsearch": JSearchAdapter(employment_types=cfg["employment_types"]),
         "adzuna": AdzunaAdapter(),
         "usajobs": USAJobsAdapter(),
+        "thejobsapi": TheJobsAPIAdapter(mode=cfg.get("thejobsapi_mode", "demo")),
     }
 
 

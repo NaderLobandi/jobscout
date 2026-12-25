@@ -410,6 +410,18 @@ npx @modelcontextprotocol/inspector .venv/bin/python mcp-server/job_search_serve
 | JSearch (Google for Jobs) | free key | ✅ implemented — includes postings published on Indeed, Glassdoor, ZipRecruiter |
 | Adzuna | free key | ✅ implemented, enabled when keys present |
 | USAJOBS | free key | ✅ implemented, enabled when keys present |
+| The [Jobs API](https://thejobsapi.com/) | optional | US job boards and employer career sites |
+
+To try The Jobs API, add `thejobsapi` to **Enabled boards** or
+`sources.enabled` in your profile. **Try with free sample jobs** searches
+a shared sample of 500 US jobs refreshed daily at midnight UTC. No account
+or key is needed for this source. For full US searches, choose **Connect
+your account** (`sources.thejobsapi_mode: account`) and set
+`THEJOBSAPI_KEY` in `.env`. A [free 14-day trial](https://thejobsapi.com/sign-up)
+is available. Each account search round uses one request and counts returned
+jobs toward your plan. Both modes rotate through titles and use the first
+location, such as Denver or Remote US. For the annual USD salary filter,
+weekly pay is multiplied by 52. A maximum alone never sets a minimum.
 
 **Indeed and Glassdoor have no direct adapters — but their postings are
 still covered.** Both sites sit behind active anti-bot walls (HTTP 403 +

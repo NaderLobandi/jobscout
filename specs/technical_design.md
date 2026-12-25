@@ -80,7 +80,7 @@ Five components per the course framework: **model** (Claude API),
      `page > 1` returns `[]` immediately — zero extra HTTP.
    - The Muse: real API pagination — round N fetches its pages
      (N-1)*3+1 … N*3.
-   - Query-based boards (LinkedIn, JSearch, Adzuna, USAJOBS): round N
+   - Query-based boards (LinkedIn, JSearch, Adzuna, USAJOBS, The Jobs API): round N
      queries `keywords[N-1]` (keyword ROTATION — a fresh query pulls
      different inventory than page 2 of a starved query); `[]` once
      keywords run out. LinkedIn additionally hard-caps at 2 rounds inside
@@ -352,6 +352,11 @@ The weighted total is computed in **deterministic Python** from
 Tier A (no key): remoteok, themuse, remotive, arbeitnow, greenhouse, lever,
 ashby (the last three take per-company/org board tokens). Tier B (free
 key, stubbed if not built): adzuna, usajobs, jsearch.
+
+The Jobs API is opt-in (`thejobsapi`). It searches the keyless US sample
+unless `sources.thejobsapi_mode` is explicitly `account`, which requires
+`THEJOBSAPI_KEY`. Each round uses one US title query and the first
+location. Never switch modes on missing credentials, errors or empty results.
 
 **Indeed and Glassdoor have no adapters, and won't.** Unlike LinkedIn's
 open guest endpoint (plain HTTP 200, no protection to bypass), both sites
